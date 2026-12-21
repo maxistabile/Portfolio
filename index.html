@@ -72,8 +72,25 @@
             <figcaption>El comercio saca una foto del remito, la IA lee los productos y nada entra al stock hasta que una persona lo confirma.</figcaption>
           </figure>
           <figure class="viewer__panel" data-panel="dentro" hidden>
-            <a class="zoom" href="assets/img/remitto-der.webp" aria-label="Abrir el diagrama en tamaño completo"><img class="viewer__diagram" src="assets/img/remitto-der.webp" width="2000" height="1384" loading="lazy" alt="Diagrama entidad-relación de Remitto: 13 tablas, entre ellas productos, comprobantes, movimientos, proveedores y usuarios."></a>
-            <figcaption>Las 13 tablas en PostgreSQL. Las reglas del negocio viven en la base, con restricciones CHECK, y no solo en el código. Tocá el diagrama para verlo en grande.</figcaption>
+            <div class="scroll-x" tabindex="0" role="region" aria-label="Recorrido de un remito, desplazable"><svg class="flow" viewBox="0 0 960 400" role="img" aria-labelledby="rem-title rem-desc">
+              <title id="rem-title">El recorrido de un remito en Remitto</title>
+              <desc id="rem-desc">El comercio sube la foto del remito a la API. Una cola en segundo plano la manda a la IA, Gemini o Claude, que devuelve los productos leídos. Una persona revisa y confirma, y recién ahí se registran los movimientos de stock en PostgreSQL, donde restricciones CHECK impiden datos inválidos. Otros sistemas registran ventas por una API con clave, que reconoce reintentos y no duplica nada.</desc>
+              <defs><marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arch__head"/></marker></defs>
+              <g class="arch__edges">
+                <path d="M170 110 H215" marker-end="url(#arrow3)"/>
+                <path d="M375 110 H420" marker-end="url(#arrow3)"/>
+                <path d="M605 110 H650" marker-end="url(#arrow3)"/>
+                <path class="arch__hot" d="M735 150 V218" marker-end="url(#arrow3)"/>
+                <path d="M240 320 H545" marker-end="url(#arrow3)"/>
+              </g>
+              <g class="arch__node"><rect x="20" y="70" width="150" height="80" rx="12"/><text x="95" y="104">Foto del remito</text><text class="arch__sub" x="95" y="126">desde el celular</text></g>
+              <g class="arch__node"><rect x="215" y="70" width="160" height="80" rx="12"/><text x="295" y="104">API REST</text><text class="arch__sub" x="295" y="126">Node.js + Express</text></g>
+              <g class="arch__node"><rect x="420" y="70" width="185" height="80" rx="12"/><text x="512" y="104">Lectura con IA</text><text class="arch__sub" x="512" y="126">Gemini o Claude, en cola</text></g>
+              <g class="arch__node arch__node--hot"><rect x="650" y="70" width="175" height="80" rx="12"/><text x="737" y="104">Revisión humana</text><text class="arch__sub" x="737" y="126">nada entra sin confirmar</text></g>
+              <g class="arch__node"><rect x="20" y="280" width="220" height="80" rx="12"/><text x="130" y="314">Otros sistemas</text><text class="arch__sub" x="130" y="336">API con clave, sin duplicados</text></g>
+              <g class="arch__node arch__node--store"><rect x="545" y="220" width="380" height="140" rx="12"/><text x="735" y="256">PostgreSQL</text><text class="arch__sub" x="735" y="282">13 tablas con Prisma</text><text class="arch__sub" x="735" y="306">movimientos y existencias de stock</text><text class="arch__sub" x="735" y="330">reglas del negocio con CHECK</text></g>
+            </svg></div>
+            <figcaption>Cada remito pasa por la IA y por una persona antes de tocar el stock. <a class="link" href="assets/img/remitto-der.webp">Ver el diagrama completo de las 13 tablas</a>.</figcaption>
           </figure>
         </div>
       </div>
@@ -106,17 +123,18 @@
 
       <div class="viewer" data-viewer>
         <div class="viewer__switch" role="group" aria-label="Qué mostrar de la App de viajes">
-          <button type="button" aria-pressed="false" data-view="pantalla">Pantalla</button>
-          <button type="button" aria-pressed="true" data-view="dentro">Por dentro</button>
+          <button type="button" aria-pressed="true" data-view="pantalla">Pantalla</button>
+          <button type="button" aria-pressed="false" data-view="dentro">Por dentro</button>
         </div>
         <div class="viewer__stage viewer__stage--wide">
-          <figure class="viewer__panel" data-panel="pantalla" hidden>
-            <div class="single-phone">
-              <img src="assets/img/viajes-login.webp" width="750" height="1624" loading="lazy" alt="Pantalla de ingreso de la App de viajes: pedí un viaje en Resistencia y seguí al auto en vivo, por las calles.">
+          <figure class="viewer__panel is-active" data-panel="pantalla">
+            <div class="duo">
+              <img class="duo__wide" src="assets/img/viajes-chofer.webp" width="1600" height="1000" loading="lazy" alt="Panel del chofer en la compu: el auto sobre el mapa de Resistencia, las ofertas de viaje y la ubicación que se envía cada 5 segundos.">
+              <img class="duo__phone" src="assets/img/viajes-chofer-movil.webp" width="780" height="1688" loading="lazy" alt="Panel del chofer en el celular: el mapa, el estado en línea y el auto disponible.">
             </div>
-            <figcaption>La entrada a la app. Adentro hay paneles para pasajero, chofer y administrador, con el auto en vivo sobre el mapa.</figcaption>
+            <figcaption>El panel del chofer: su auto en el mapa, las ofertas que le llegan y su ubicación, que se envía cada 5 segundos.</figcaption>
           </figure>
-          <figure class="viewer__panel is-active" data-panel="dentro">
+          <figure class="viewer__panel" data-panel="dentro" hidden>
             <div class="scroll-x" tabindex="0" role="region" aria-label="Diagrama de arquitectura, desplazable"><svg class="arch" viewBox="0 0 960 440" role="img" aria-labelledby="arch-title arch-desc">
               <title id="arch-title">Arquitectura de la App de viajes</title>
               <desc id="arch-desc">El navegador entra por nginx, que reparte a tres servicios: identity para cuentas y login, dispatch para viajes y tarifas, y location para ubicaciones. Cada servicio tiene su propia base en PostgreSQL con PostGIS. Redis guarda la idempotencia, los eventos y las posiciones en vivo.</desc>
@@ -202,7 +220,10 @@
         </div>
         <div class="viewer__stage">
           <figure class="viewer__panel is-active" data-panel="pantalla">
-            <img class="viewer__shot" src="assets/img/educar-inicio.webp" width="800" height="505" loading="lazy" alt="Inicio del sitio de Educar para Transformar: educamos para transformar el mundo, con botones para inscribirse y conocer la institución.">
+            <div class="duo">
+              <img class="duo__wide" src="assets/img/educar-inicio.webp" width="1600" height="1000" loading="lazy" alt="Inicio del sitio de Educar para Transformar en la compu: educamos para transformar el mundo, con botones para inscribirse y conocer la institución.">
+              <img class="duo__phone" src="assets/img/educar-inicio-movil.webp" width="780" height="1377" loading="lazy" alt="El mismo inicio en el celular, con el menú plegado.">
+            </div>
             <figcaption>El sitio público: inscripciones, noticias, empleos y el acceso al campus.</figcaption>
           </figure>
           <figure class="viewer__panel" data-panel="dentro" hidden>
