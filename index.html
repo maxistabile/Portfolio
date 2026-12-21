@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maximiliano Stabile · Desarrollador backend junior</title>
+  <meta name="description" content="Desarrollador backend junior de Resistencia, Chaco. Proyectos con Node.js, .NET, PostgreSQL, Redis y Docker, publicados y medidos.">
+  <meta name="theme-color" content="#0E0F11">
+  <meta property="og:title" content="Maximiliano Stabile · Desarrollador backend junior">
+  <meta property="og:description" content="Proyectos con Node.js, .NET, PostgreSQL, Redis y Docker: la pantalla y lo que pasa por dentro.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <a class="top__brand" href="#inicio" aria-label="Maximiliano Stabile, ir al inicio">
+      <svg class="hanko hanko--small" viewBox="0 0 64 64" aria-hidden="true"><use href="#hanko"/></svg>
+      <span>Maximiliano Stabile</span>
+    </a>
+    <nav class="top__nav" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="button button--quiet top__cv" href="cv/CV-Maximiliano-Stabile.pdf" download>Descargar CV</a>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 1. Apertura -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <svg class="hanko hanko--hero" viewBox="0 0 64 64" role="img" aria-label="Sello con mi nombre en japonés: Maxi"><use href="#hanko"/></svg>
+        <h1 class="hero__title" id="hero-title">Maximiliano<br>Stabile</h1>
+        <p class="hero__lead">Desarrollador backend junior en Resistencia, Chaco. Armo la base de datos, la API y el deploy de sistemas que funcionan, aunque muchos usuarios los usen a la vez.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#proyectos">Ver proyectos</a>
+          <a class="button button--quiet" href="mailto:maxistabile@hotmail.com">Escribirme</a>
+        </div>
+        <p class="hero__meta">Técnico Universitario en Programación, UTN Facultad Regional Resistencia, 2026. Busco mi primer trabajo, remoto o en Resistencia.</p>
+      </div>
+      <figure class="hero__work">
+        <img src="assets/img/remitto-tablero.webp" width="1600" height="960" alt="Tablero de Remitto: productos, stock bajo, alertas activas, comprobantes pendientes y valor del stock de un almacén." fetchpriority="high">
+        <figcaption>Remitto, mi trabajo final: el tablero de un almacén.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. Remitto -->
+    <section class="project project--lead" id="proyectos" aria-labelledby="remitto-title">
+      <div class="project__head">
+        <h2 class="project__title" id="remitto-title">Remitto</h2>
+        <p class="project__pitch">Tu stock al día con una foto del remito. Fue idea mía y nuestro trabajo final de la carrera, en un equipo de tres.</p>
+      </div>
+
+      <div class="viewer" data-viewer>
+        <div class="viewer__switch" role="group" aria-label="Qué mostrar de Remitto">
+          <button type="button" aria-pressed="true" data-view="pantalla">Pantalla</button>
+          <button type="button" aria-pressed="false" data-view="dentro">Por dentro</button>
+        </div>
+        <div class="viewer__stage viewer__stage--wide">
+          <figure class="viewer__panel is-active" data-panel="pantalla">
+            <div class="duo">
+              <img class="duo__wide" src="assets/img/remitto-tablero.webp" width="1600" height="960" loading="lazy" alt="Tablero de escritorio de Remitto con alertas y comprobantes pendientes.">
+              <img class="duo__phone" src="assets/img/remitto-lectura-ia.webp" width="585" height="1266" loading="lazy" alt="Remitto en el celular: el remito cargado y la lectura con inteligencia artificial en espera.">
+            </div>
+            <figcaption>El comercio saca una foto del remito, la IA lee los productos y nada entra al stock hasta que una persona lo confirma.</figcaption>
+          </figure>
+          <figure class="viewer__panel" data-panel="dentro" hidden>
+            <a class="zoom" href="assets/img/remitto-der.webp" aria-label="Abrir el diagrama en tamaño completo"><img class="viewer__diagram" src="assets/img/remitto-der.webp" width="2000" height="1384" loading="lazy" alt="Diagrama entidad-relación de Remitto: 13 tablas, entre ellas productos, comprobantes, movimientos, proveedores y usuarios."></a>
+            <figcaption>Las 13 tablas en PostgreSQL. Las reglas del negocio viven en la base, con restricciones CHECK, y no solo en el código. Tocá el diagrama para verlo en grande.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <dl class="facts">
+          <div><dt>Planificación</dt><dd>31 historias de usuario en dos sprints con Scrum</dd></div>
+          <div><dt>Datos</dt><dd>13 tablas en PostgreSQL con Prisma</dd></div>
+          <div><dt>Inteligencia artificial</dt><dd>Lectura de remitos con Gemini o Claude, en segundo plano</dd></div>
+          <div><dt>Integración</dt><dd>API con contrato OpenAPI que no duplica ventas si otro sistema reintenta</dd></div>
+          <div><dt>Producción</dt><dd>Docker y Coolify, y una PWA que se instala en el celular</dd></div>
+        </dl>
+        <div class="project__side">
+          <p>Participé en todo el ciclo: el relevamiento, las historias de usuario, el diseño de la base de datos, la API, las pantallas, las pruebas y el deploy.</p>
+          <p class="stack">Node.js · Express · Prisma · PostgreSQL · React · Docker</p>
+          <div class="links">
+            <a class="button button--primary" href="https://remitto.blackandred.com.ar" rel="noopener">Abrir la demo</a>
+            <a class="link" href="https://github.com/UTN-FRRE-2026/remitto" rel="noopener">Ver el código</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. App de viajes -->
+    <section class="project" id="viajes" aria-labelledby="viajes-title">
+      <div class="project__head">
+        <h2 class="project__title" id="viajes-title">App de viajes</h2>
+        <p class="project__pitch">El pasajero pide un viaje, se les ofrece a los choferes cercanos y uno solo lo gana. Tres microservicios, cada uno con su base.</p>
+      </div>
+
+      <div class="viewer" data-viewer>
+        <div class="viewer__switch" role="group" aria-label="Qué mostrar de la App de viajes">
+          <button type="button" aria-pressed="false" data-view="pantalla">Pantalla</button>
+          <button type="button" aria-pressed="true" data-view="dentro">Por dentro</button>
+        </div>
+        <div class="viewer__stage viewer__stage--wide">
+          <figure class="viewer__panel" data-panel="pantalla" hidden>
+            <div class="single-phone">
+              <img src="assets/img/viajes-login.webp" width="750" height="1624" loading="lazy" alt="Pantalla de ingreso de la App de viajes: pedí un viaje en Resistencia y seguí al auto en vivo, por las calles.">
+            </div>
+            <figcaption>La entrada a la app. Adentro hay paneles para pasajero, chofer y administrador, con el auto en vivo sobre el mapa.</figcaption>
+          </figure>
+          <figure class="viewer__panel is-active" data-panel="dentro">
+            <div class="scroll-x" tabindex="0" role="region" aria-label="Diagrama de arquitectura, desplazable"><svg class="arch" viewBox="0 0 960 440" role="img" aria-labelledby="arch-title arch-desc">
+              <title id="arch-title">Arquitectura de la App de viajes</title>
+              <desc id="arch-desc">El navegador entra por nginx, que reparte a tres servicios: identity para cuentas y login, dispatch para viajes y tarifas, y location para ubicaciones. Cada servicio tiene su propia base en PostgreSQL con PostGIS. Redis guarda la idempotencia, los eventos y las posiciones en vivo.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arch__head"/></marker>
+              </defs>
+              <g class="arch__edges">
+                <path d="M150 220 H222" marker-end="url(#arrow)"/>
+                <path d="M342 200 C390 200 390 92 438 92" marker-end="url(#arrow)"/>
+                <path d="M342 220 H438" marker-end="url(#arrow)"/>
+                <path d="M342 240 C390 240 390 348 438 348" marker-end="url(#arrow)"/>
+                <path d="M610 92 H690" marker-end="url(#arrow)"/>
+                <path d="M610 348 H690" marker-end="url(#arrow)"/>
+                <path class="arch__hot" d="M610 220 H690" marker-end="url(#arrow)"/>
+                <path class="arch__hot" d="M524 252 V316" marker-end="url(#arrow)"/>
+                <path d="M610 205 C660 205 660 160 690 140" marker-end="url(#arrow)"/>
+                <path d="M610 360 C650 400 680 330 690 300" marker-end="url(#arrow)"/>
+              </g>
+              <g class="arch__node"><rect x="20" y="190" width="130" height="60" rx="10"/><text x="85" y="218">Navegador</text><text class="arch__sub" x="85" y="236">React + Vite</text></g>
+              <g class="arch__node"><rect x="222" y="190" width="120" height="60" rx="10"/><text x="282" y="218">nginx</text><text class="arch__sub" x="282" y="236">única entrada</text></g>
+              <g class="arch__node"><rect x="438" y="62" width="172" height="60" rx="10"/><text x="524" y="90">identity</text><text class="arch__sub" x="524" y="108">cuentas, login, JWT</text></g>
+              <g class="arch__node arch__node--hot"><rect x="438" y="188" width="172" height="64" rx="10"/><text x="524" y="216">dispatch</text><text class="arch__sub" x="524" y="234">viajes, ofertas, tarifas</text></g>
+              <g class="arch__node"><rect x="438" y="318" width="172" height="60" rx="10"/><text x="524" y="346">location</text><text class="arch__sub" x="524" y="364">ubicaciones en vivo</text></g>
+              <g class="arch__node arch__node--store"><rect x="690" y="62" width="250" height="250" rx="12"/><text x="815" y="96">PostgreSQL + PostGIS</text><text class="arch__sub" x="815" y="116">una base por servicio</text>
+                <rect class="arch__db" x="712" y="138" width="206" height="38" rx="6"/><text class="arch__sub" x="815" y="162">identity</text>
+                <rect class="arch__db" x="712" y="188" width="206" height="38" rx="6"/><text class="arch__sub" x="815" y="212">dispatch: FOR UPDATE</text>
+                <rect class="arch__db" x="712" y="238" width="206" height="38" rx="6"/><text class="arch__sub" x="815" y="262">location: zonas en PostGIS</text>
+              </g>
+              <g class="arch__node arch__node--redis"><rect x="690" y="330" width="250" height="80" rx="12"/><text x="815" y="362">Redis</text><text class="arch__sub" x="815" y="382">idempotencia, eventos, GEO</text></g>
+            </svg></div>
+            <figcaption>Si 50 choferes aceptan el mismo viaje a la vez, gana uno solo: la base bloquea la fila y Redis evita que un reintento cobre dos veces.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <dl class="facts">
+          <div><dt>Arquitectura</dt><dd>3 microservicios y 12 decisiones técnicas documentadas</dd></div>
+          <div><dt>Tiempo real</dt><dd>Posición del auto con SSE y Redis Pub/Sub</dd></div>
+          <div><dt>Seguridad</dt><dd>JWT con refresh tokens que se revocan al cerrar sesión</dd></div>
+          <div><dt>Calidad</dt><dd>GitHub Actions con lint, tests, Playwright y análisis de seguridad</dd></div>
+          <div><dt>Operación</dt><dd>Métricas en Grafana y deploy con Docker y Coolify</dd></div>
+        </dl>
+        <div class="project__side">
+          <p>Trabajé en la arquitectura, el backend, las pantallas, la integración continua, las pruebas de carga y el deploy.</p>
+          <p class="stack">Node.js · TypeScript · PostgreSQL · PostGIS · Redis · Docker</p>
+          <div class="links">
+            <a class="button button--primary" href="https://viajes.blackandred.com.ar" rel="noopener">Abrir la demo</a>
+            <a class="link" href="https://github.com/UTN-FRRE-2026/app-de-viajes" rel="noopener">Ver el código</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Medición -->
+    <section class="measure" id="medicion" aria-labelledby="measure-title">
+      <div class="measure__head">
+        <h2 id="measure-title">Medir antes de optimizar</h2>
+        <p>En la App de viajes, 500 choferes mandan su ubicación cada 2 segundos mientras el sistema busca a los más cercanos. Escribimos la hipótesis antes de medir y corrimos cada prueba tres veces con k6.</p>
+      </div>
+      <div class="measure__figure">
+        <p class="measure__big"><span class="measure__from">4,6 s</span><span class="measure__arrow" aria-hidden="true">→</span><span class="measure__to">5,9 ms</span></p>
+        <p class="measure__caption">Tiempo de respuesta de la búsqueda de choferes (p95): buscando en PostgreSQL contra Redis GEO.</p>
+        <div class="bars" role="img" aria-label="Ubicaciones aceptadas por segundo: 140 con la versión en PostgreSQL y 250 con Redis, sobre 250 pedidas.">
+          <div class="bars__row"><span class="bars__label">PostgreSQL</span><span class="bars__track"><span class="bars__fill" style="--v:56%"></span></span><span class="bars__value num">140/s</span></div>
+          <div class="bars__row bars__row--hot"><span class="bars__label">Redis GEO</span><span class="bars__track"><span class="bars__fill" style="--v:100%"></span></span><span class="bars__value num">250/s</span></div>
+        </div>
+        <p class="measure__note">Ubicaciones aceptadas por segundo, sobre 250 pedidas. Mediana de 3 corridas de 5 minutos, sin errores en ninguna.</p>
+      </div>
+    </section>
+
+    <!-- 5. Educar para Transformar -->
+    <section class="project project--flip" id="educar" aria-labelledby="educar-title">
+      <div class="project__head">
+        <h2 class="project__title" id="educar-title">Educar para Transformar</h2>
+        <p class="project__pitch">El sitio y el campus de un centro educativo, con la profesora haciendo de cliente exigente. Equipo de dos.</p>
+      </div>
+
+      <div class="viewer" data-viewer>
+        <div class="viewer__switch" role="group" aria-label="Qué mostrar de Educar para Transformar">
+          <button type="button" aria-pressed="true" data-view="pantalla">Pantalla</button>
+          <button type="button" aria-pressed="false" data-view="dentro">Por dentro</button>
+        </div>
+        <div class="viewer__stage">
+          <figure class="viewer__panel is-active" data-panel="pantalla">
+            <img class="viewer__shot" src="assets/img/educar-inicio.webp" width="800" height="505" loading="lazy" alt="Inicio del sitio de Educar para Transformar: educamos para transformar el mundo, con botones para inscribirse y conocer la institución.">
+            <figcaption>El sitio público: inscripciones, noticias, empleos y el acceso al campus.</figcaption>
+          </figure>
+          <figure class="viewer__panel" data-panel="dentro" hidden>
+            <div class="scroll-x" tabindex="0" role="region" aria-label="Diagrama de automatización, desplazable"><svg class="flow" viewBox="0 0 900 300" role="img" aria-labelledby="flow-title flow-desc">
+              <title id="flow-title">Facturación y avisos automáticos</title>
+              <desc id="flow-desc">Todos los días pg_cron ejecuta una función de PostgreSQL que revisa el calendario y los feriados, genera las facturas del mes y registra cada envío. Después una Edge Function manda los correos a las familias, sin repetir ninguno.</desc>
+              <defs><marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arch__head"/></marker></defs>
+              <g class="arch__edges"><path d="M190 150 H250" marker-end="url(#arrow2)"/><path d="M470 150 H530" marker-end="url(#arrow2)"/><path class="arch__hot" d="M720 150 H770" marker-end="url(#arrow2)"/></g>
+              <g class="arch__node"><rect x="20" y="105" width="170" height="90" rx="12"/><text x="105" y="142">pg_cron</text><text class="arch__sub" x="105" y="164">todos los días</text></g>
+              <g class="arch__node arch__node--store"><rect x="250" y="80" width="220" height="140" rx="12"/><text x="360" y="118">Función en PostgreSQL</text><text class="arch__sub" x="360" y="144">calendario y feriados</text><text class="arch__sub" x="360" y="166">genera las facturas</text><text class="arch__sub" x="360" y="188">registra cada envío</text></g>
+              <g class="arch__node"><rect x="530" y="105" width="190" height="90" rx="12"/><text x="625" y="142">Edge Function</text><text class="arch__sub" x="625" y="164">arma los correos</text></g>
+              <g class="arch__node arch__node--hot"><rect x="770" y="105" width="110" height="90" rx="12"/><text x="825" y="142">Familias</text><text class="arch__sub" x="825" y="164">email</text></g>
+            </svg></div>
+            <figcaption>La facturación y los avisos se disparan solos y siguen funcionando en producción. Cada envío queda registrado para no mandar dos veces el mismo correo.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <dl class="facts">
+          <div><dt>Gestión</dt><dd>Alumnos, docentes, cursos, cuotas, facturas en PDF y noticias</dd></div>
+          <div><dt>Accesos</dt><dd>Roles para administración y dirección, y un portal del alumno</dd></div>
+          <div><dt>Automatización</dt><dd>Funciones SQL, Edge Functions y pg_cron en Supabase</dd></div>
+          <div><dt>Pruebas</dt><dd>De punta a punta con Cypress</dd></div>
+        </dl>
+        <div class="project__side">
+          <p>Hice el relevamiento, la base de datos en Supabase, el frontend y el deploy en Vercel.</p>
+          <p class="stack">React · TypeScript · Supabase · PostgreSQL · Vercel</p>
+          <div class="links">
+            <a class="button button--primary" href="https://educarparatransformar.vercel.app" rel="noopener">Abrir el sitio</a>
+            <a class="link" href="https://github.com/maxistabile/EducarParaTransformarAm.os" rel="noopener">Ver el código</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Redis e Idempotencia -->
+    <section class="project project--small" id="redis" aria-labelledby="redis-title">
+      <div class="project__head">
+        <h2 class="project__title" id="redis-title">Redis e Idempotencia</h2>
+        <p class="project__pitch">Un cliente reintenta el mismo pago: sin protección se cobra tres veces, con Redis una sola. Una demo para ver caché, idempotencia y fallas en vivo.</p>
+      </div>
+      <div class="viewer" data-viewer>
+        <div class="viewer__switch" role="group" aria-label="Qué mostrar de Redis e Idempotencia">
+          <button type="button" aria-pressed="true" data-view="pantalla">Pantalla</button>
+          <button type="button" aria-pressed="false" data-view="dentro">Por dentro</button>
+        </div>
+        <div class="viewer__stage">
+          <figure class="viewer__panel is-active" data-panel="pantalla">
+            <img class="viewer__shot" src="assets/img/redis-panel.webp" width="1600" height="900" loading="lazy" alt="Panel de la demo: arquitectura en vivo, línea de tiempo de tres intentos de pago y un solo cobro registrado.">
+            <figcaption>El panel muestra cada reintento y qué réplica lo atendió.</figcaption>
+          </figure>
+          <figure class="viewer__panel" data-panel="dentro" hidden>
+            <img class="viewer__shot" src="assets/img/redis-arquitectura.webp" width="1600" height="900" loading="lazy" alt="Dos réplicas de la API detrás de nginx comparten Redis para la caché y la idempotencia; PostgreSQL guarda los datos reales.">
+            <figcaption>Dos réplicas de la API comparten Redis: 20 pedidos simultáneos con la misma clave, un solo cobro.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="project__body project__body--compact">
+        <p class="stack">Node.js · TypeScript · Redis · PostgreSQL · nginx · Docker</p>
+        <a class="link" href="https://github.com/UTN-FRRE-2026/Redis-e-Idempotencia" rel="noopener">Ver el código</a>
+      </div>
+    </section>
+
+    <!-- 7. Cómo trabajo -->
+    <section class="process" id="como-trabajo" aria-labelledby="process-title">
+      <h2 id="process-title">Cómo trabajo un proyecto</h2>
+      <p class="process__lead">De la primera charla al sistema publicado. Así lo hicimos en Remitto, de punta a punta.</p>
+      <ol class="process__steps">
+        <li><h3>Entender el problema</h3><p>Relevamiento con quien lo va a usar y requerimientos escritos.</p></li>
+        <li><h3>Planificar</h3><p>Historias de usuario con criterios de aceptación, repartidas en sprints.</p></li>
+        <li><h3>Modelar los datos</h3><p>Diagrama entidad-relación y reglas del negocio en la base.</p></li>
+        <li><h3>Construir la API</h3><p>Capas claras, contratos OpenAPI y errores que explican qué pasó.</p></li>
+        <li><h3>Hacer las pantallas</h3><p>Pensadas primero para el celular de quien las usa.</p></li>
+        <li><h3>Probar y medir</h3><p>Tests unitarios, de punta a punta y de carga antes de dar algo por terminado.</p></li>
+        <li><h3>Publicar</h3><p>Docker, deploy y documentación para que otro pueda seguirlo.</p></li>
+      </ol>
+    </section>
+
+    <!-- 8. Herramientas -->
+    <section class="tools" id="herramientas" aria-labelledby="tools-title">
+      <h2 id="tools-title">Con qué trabajo</h2>
+      <div class="tools__grid">
+        <div><h3>Lo que más uso</h3><p>Node.js, TypeScript, Express, PostgreSQL, Prisma, Docker y Git.</p></div>
+        <div><h3>También construí con</h3><p>.NET (C#) y Entity Framework, Java, MySQL, SQL Server, MongoDB, Redis, Supabase, React y React Native.</p></div>
+        <div><h3>Para probar y publicar</h3><p>node:test, Playwright, Cypress, k6, GitHub Actions, Coolify, Vercel y Grafana.</p></div>
+        <div><h3>Con inteligencia artificial</h3><p>Integro APIs de Gemini y Claude en mis sistemas, y programo con Claude Code revisando lo que genera.</p></div>
+      </div>
+    </section>
+
+    <!-- 9. Sobre mí -->
+    <section class="about" id="sobre-mi" aria-labelledby="about-title">
+      <h2 id="about-title">Sobre mí</h2>
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="about__lead">Estoy frente a una computadora desde los 6 años. Lo que más me atrapa de programar es arrancar con una idea que solo está en mi cabeza y terminar con algo que le hace la vida más fácil a alguien.</p>
+          <p>Antes de programar trabajé casi 4 años en atención al cliente y ventas en Konecta, donde cumplí todas las metas y tuve la mejor calificación de clientes de mi equipo. Ahí aprendí a escuchar qué necesita la otra persona antes de proponer una solución.</p>
+          <p>Después viví un año en Japón, trabajando en cocina, hotelería y reparto. Me arreglé con japonés básico e inglés, en una cultura de trabajo muy cuidadosa con el detalle. A la vuelta empecé la tecnicatura, que era lo que siempre había querido estudiar.</p>
+        </div>
+        <dl class="about__facts">
+          <div><dt>Idiomas</dt><dd>Español nativo, inglés B2 y japonés básico</dd></div>
+          <div><dt>Fuera del código</dt><dd>Videojuegos, anime y aprender un poco de todo. También me interesa el análisis de datos.</dd></div>
+          <div><dt>Dónde</dt><dd>Resistencia, Chaco, Argentina</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 10. Contacto -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <h2 id="contact-title">Busco mi primer trabajo como desarrollador backend</h2>
+      <p>Remoto o en Resistencia. Si tu equipo busca un junior, escribime y te cuento cualquiera de estos proyectos en detalle.</p>
+      <a class="contact__mail" href="mailto:maxistabile@hotmail.com">maxistabile@hotmail.com</a>
+      <div class="contact__links">
+        <a class="button button--primary" href="mailto:maxistabile@hotmail.com">Escribirme</a>
+        <a class="button button--quiet" href="cv/CV-Maximiliano-Stabile.pdf" download>Descargar CV</a>
+        <a class="link" href="https://github.com/maxistabile" rel="noopener">GitHub</a>
+        <!-- LinkedIn: agregar cuando la cuenta exista -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Hecho por Maxi en Resistencia, Chaco. <a class="link" href="https://github.com/maxistabile/portfolio" rel="noopener">Código de este sitio</a>.</p>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/>
+      </filter>
+      <symbol id="hanko" viewBox="0 0 64 64">
+        <g filter="url(#ink)">
+          <rect x="4" y="4" width="56" height="56" rx="9" class="hanko__body"/>
+          <rect x="8.5" y="8.5" width="47" height="47" rx="6" class="hanko__ring"/>
+          <text x="32" y="19.5" class="hanko__glyph">マ</text>
+          <text x="32" y="35" class="hanko__glyph">キ</text>
+          <text x="32" y="50.5" class="hanko__glyph">シ</text>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <script src="main.js" defer></script>
+</body>
+</html>
